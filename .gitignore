@@ -1,0 +1,7 @@
+/Build/
+*.zip
+*.exe
+*.bag
+*.idx
+*.mix
+*.pdb
