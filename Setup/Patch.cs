@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
@@ -12,8 +12,56 @@ using System.Threading;
 namespace OmegaDeutsch {
  internal sealed class Patch {
   internal const string Version="0.9.0";
-  const string Payload="42a312a1607616df72b40cb8fc3c3ecab9ced7f5785c84578e01e3a193867554";
+  const string Payload="3be6576e8e650b17eee04da9c32e9fa748f5f83715bc3cb338f55fc8419ffc66";
   const string Missing="-";
+  const string Original="ecadd925d0c9b65b0d748b12bc827046e30e27daa0a8ae230d61de5fea3ef5cc";
+  const string Fixed="41eb84f5e5434216b47070a511dcdd2b49c5462adca1bd979e6b4047d1709c20";
+  const string Engine="ddeb66a552040d3a6a660e7d8228a6dbeef3a14a9413239f0ec42d7078c86d48";
+  const string Ares="93ce890f387a6c1b3240a2dd7b674f25fec5a0e96f0b0d0306796b2edf7b5b83";
+  const string FixDir="MO-Deutsch-Sicherung/Ares/";
+  const string Backup=FixDir+"Syringe.original";
+  const string LicenseHash="fbe666b484cc12c622913914e34676754d6b6d9e23aaa827ae40b86a2b492a07";
+  const string ReadmeHash="0e2cb25523fe5c152b1f3c7f8c7ded6283117ee570c65eee5a46ca19788ae912";
+  internal enum FixState { Known, Candidate, Installed, External, Unknown, Conflict }
+  internal FixState Detect(){
+   string now=FileHash(At("Syringe.exe"));
+   string saved=FileHash(At(Backup));
+   string license=FileHash(At(FixDir+"license_syringe.txt"));
+   string note=FileHash(At(FixDir+"readme.txt"));
+   if(saved!=Missing||license!=Missing||note!=Missing){
+    if(saved==Original && license==LicenseHash && note==ReadmeHash && now==Fixed)return FixState.Installed;
+    return FixState.Conflict;
+   }
+   if(now==Fixed)return FixState.External;
+   if(now!=Original || FileHash(At("Ares.dll"))!=Ares)return FixState.Unknown;
+   var game=At("gamemd.exe");
+   if(!File.Exists(game))return FixState.Unknown;
+   if(FileHash(game)==Engine)return FixState.Known;
+   // Steam's published file size alone cannot identify its binary.
+   var info=FileVersionInfo.GetVersionInfo(game);
+   if(new FileInfo(game).Length==5286504 && info.FileVersion=="1.11" &&
+      info.ProductName=="Command & Conquer : Yuri's Revenge" && info.CompanyName=="Westwood Studios")
+    return FixState.Candidate;
+   return FixState.Unknown;
+  }
+  internal static string Description(FixState state){
+   switch(state){
+    case FixState.Known:return "Passende Spielversion erkannt. Der Startfix ist verfügbar.";
+    case FixState.Candidate:return "Spielversion nicht bestätigt. Nur für Steam oder EA App verwenden.";
+    case FixState.Installed:return "Startfix aktiv. Das Setup kann die Originaldatei wiederherstellen.";
+    case FixState.External:return "Startfix bereits vorhanden. Das Setup lässt ihn unverändert.";
+    case FixState.Conflict:return "Dateien oder Sicherung weichen ab. Startfix gesperrt.";
+    default:return "Keine passende Version erkannt. Der Startfix bleibt gesperrt.";
+   }
+  }
+  internal static string License(){
+   using(var input=Assembly.GetExecutingAssembly().GetManifestResourceStream("patch.zip"))
+   using(var zip=new ZipArchive(input,ZipArchiveMode.Read)){
+    var data=Load(zip,"Ares/license_syringe.txt");
+    if(Hash(data)!=LicenseHash)throw new IOException("Lizenzdatei beschädigt.");
+    return Encoding.UTF8.GetString(data);
+   }
+  }
   readonly string dir;
   internal Patch(string path) {
    dir=Path.GetFullPath(path);
@@ -101,13 +149,35 @@ namespace OmegaDeutsch {
     if(Process.GetProcessesByName(n).Length!=0)throw new Exception("Bitte Spiel und Launcher zuerst schließen.");
   }
   sealed class Item {
-   public string Name,Path,Backup,Old,New,Now,Target,Next,Undo;
+   public string Name,Path,Backup,Old,New,Now,Target,Next,Undo,Source,Entry;
+  }
+  void AddFix(List<Item> todo,string mode){
+   var state=Detect();
+   var install=mode=="fix-an"||mode=="fix-bestaetigt-an";
+   if(state==FixState.Conflict)throw new IOException(Description(state));
+   if(install){
+    if(state==FixState.Installed||state==FixState.External)return;
+    if(state!=FixState.Known && !(state==FixState.Candidate && mode=="fix-bestaetigt-an"))
+     throw new IOException(Description(state));
+   }else if(state!=FixState.Installed)return;
+   var changes=new List<Item>{
+    new Item{Name=Backup,Old=Missing,New=Original,Source=At("Syringe.exe")},
+    new Item{Name=FixDir+"license_syringe.txt",Old=Missing,New=LicenseHash,Entry="Ares/license_syringe.txt"},
+    new Item{Name=FixDir+"readme.txt",Old=Missing,New=ReadmeHash,Entry="Ares/readme.txt"},
+    new Item{Name="Syringe.exe",Old=Original,New=Fixed,Entry="Ares/Syringe.exe",Source=install?null:At(Backup)}
+   };
+   if(!install)changes.Reverse();
+   foreach(var it in changes){
+    it.Path=At(it.Name);it.Now=install?it.Old:it.New;it.Target=install?it.New:it.Old;
+    Check(it.Path,it.Now);todo.Add(it);
+   }
   }
   static void Check(string path,string expected){
    if(FileHash(path)!=expected)throw new IOException("Datei hat sich geändert. "+Path.GetFileName(path));
   }
   internal void Apply(string mode,Action<string> progress){
-   if(!new[]{"an","aus","stimmen-an","stimmen-aus","texte-an","texte-aus"}.Contains(mode))throw new ArgumentException("Unbekannte Auswahl.");
+   if(mode=="fix-status"){progress(Description(Detect()));return;}
+   if(!new[]{"an","aus","stimmen-an","stimmen-aus","texte-an","texte-aus","fix-an","fix-bestaetigt-an","fix-aus"}.Contains(mode))throw new ArgumentException("Unbekannte Auswahl.");
    using(var guard=new Mutex(false,@"Local\MentalOmegaDeutsch336")){
     try{if(!guard.WaitOne(0))throw new Exception("Ein anderes Setup arbeitet bereits.");}catch(AbandonedMutexException){}
     try{Run(mode,progress);}finally{guard.ReleaseMutex();}
@@ -121,9 +191,12 @@ namespace OmegaDeutsch {
     input.Position=0;
     using(var zip=new ZipArchive(input,ZipArchiveMode.Read)){
      var files=ListOf(zip,"Dateien");var waves=ListOf(zip,"Audio");
-     if(files.Length!=136 || waves.Length!=6 || files.Select(r=>r[1]).Distinct().Count()!=files.Length)throw new IOException("Dateiliste unvollständig.");
+     if(files.Length!=150 || waves.Length!=6 || files.Select(r=>r[1]).Distinct().Count()!=files.Length)throw new IOException("Dateiliste unvollständig.");
      var todo=new List<Item>();
+     bool onlyFix=mode.StartsWith("fix-");
+     if(onlyFix||mode=="aus")AddFix(todo,mode);
      foreach(var row in files){
+      if(onlyFix)break;
       if(mode.StartsWith("stimmen-")&&row[0]!="S" || mode.StartsWith("texte-")&&row[0]!="T")continue;
       var it=new Item{Name=row[1],Old=row[2],New=row[3],Path=At(row[1]),Target=install?row[3]:row[2]};
       it.Now=FileHash(it.Path);
@@ -136,11 +209,11 @@ namespace OmegaDeutsch {
       if(it.Now!=it.Target)todo.Add(it);
      }
      if(todo.Count==0){progress("Die gewählte Einstellung ist bereits aktiv.");return;}
-     if(install){
+     if(install&&!onlyFix){
       foreach(string name in new[]{"langmd.mix","expandmo97.mix"}){
        if(name=="expandmo97.mix"&&!todo.Any(t=>t.Name=="expandmo98.mix"))continue;
        var f=new FileInfo(At(name));
-       if(!f.Exists||f.Length<(name=="langmd.mix"?96735318L:301654753L))
+       if(!f.Exists||FileHash(f.FullName)!=(name=="langmd.mix"?"9ecb6a6965bb5d5185943361f93a7900e3f72d11bb763ed1a9eb3645218b2cf4":"e2da3d5a1886a5ff12f4ffd258206a32d44ce5a685034bb3742a7717e7f2ceda"))
         throw new IOException("Benötigt wird die geprüfte Fassung von "+name+" aus Mental Omega 3.3.6 mit deutschem Yuris Rache.");
       }
      }
@@ -153,10 +226,12 @@ namespace OmegaDeutsch {
        progress("Prüfe "+(++i)+" von "+todo.Count+" · "+Path.GetFileName(it.Name));
        it.Next=Path.Combine(stage,"neu"+i);it.Undo=Path.Combine(stage,"alt"+i);
        if(it.Target==Missing)continue;
-       if(!install)File.Copy(it.Backup,it.Next);
+       if(it.Source!=null)File.Copy(it.Source,it.Next);
+       else if(it.Entry!=null)File.WriteAllBytes(it.Next,Load(zip,it.Entry));
+       else if(!install)File.Copy(it.Backup,it.Next);
        else{
         var buf=Load(zip,"D/"+it.Name);
-        if(it.Name.EndsWith(".ini")||it.Name.EndsWith(".mix"))buf=Text(buf,it.Backup==null?null:it.Path);
+        if(it.Name.EndsWith(".ini")||it.Name.EndsWith(".mix")||it.Name.EndsWith(".exe")||it.Name.EndsWith(".dll"))buf=Text(buf,it.Backup==null?null:it.Path);
         foreach(var r in waves.Where(r=>r[0]==it.Name))Sound(buf,r);
         if(Hash(buf)!=it.New)throw new IOException("Ausgangsdaten passen nicht zur deutschen Fassung für 3.3.6. "+it.Name);
         File.WriteAllBytes(it.Next,buf);
@@ -170,7 +245,9 @@ namespace OmegaDeutsch {
        Check(it.Backup,it.Old);
       }
       GameClosed();progress("Übernehme geprüfte Dateien …");
+      if(onlyFix && install)Directory.CreateDirectory(At(FixDir.TrimEnd('/')));
       foreach(var it in todo.OrderBy(t=>t.Name=="audio99.idx"?(install?1:-1):0)){
+       At(it.Name);
        Check(it.Path,it.Now);
        if(it.Now==Missing)File.Move(it.Next,it.Path);
        else if(it.Target==Missing)File.Move(it.Path,it.Undo);

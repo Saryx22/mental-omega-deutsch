@@ -13,3 +13,7 @@ Der C#-Code verwendet Windows Forms und .NET Framework 4.8 unter Windows x64. De
 ## Automatisierte Tests
 
 Nur in einer separaten Testinstallation verwenden. Der Aufruf `MO-Deutsch.exe <Modus> "<Spielordner>"` führt die Auswahl direkt aus. Die Modi sind `an`, `aus`, `stimmen-an`, `stimmen-aus`, `texte-an` und `texte-aus`. Exitcode 0 bedeutet Erfolg. Im normalen Aufruf öffnet sich die grafische Oberfläche mit Bestätigung.
+
+## Kompatibilität
+
+Der Nachbau verwendet die Sprachdaten aus dem zugehörigen Release. Das Setup rekonstruiert die geänderten Clienttexte aus den lokal vorhandenen Dateien für DirectX, OpenGL und XNA. Das gilt auch für die Einstellungsbibliotheken. Die Prüfsummen der Ausgangsdateien müssen stimmen. Die Option `aus` setzt auch einen durch dieses Setup installierten Startfix zurück. Ein extern installierter Fix bleibt erhalten.

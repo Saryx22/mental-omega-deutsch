@@ -1,43 +1,45 @@
-# Mental Omega spricht Deutsch
+# Yuri spricht Deutsch (YSD)
 
-**[Deutschpatch 0.9.0 für Windows herunterladen · eine EXE, rund 198 MiB](https://github.com/Saryx22/mental-omega-deutsch/releases/download/v0.9.0/Mental-Omega-Deutsch-0.9.0-Setup.exe)**
+Inoffizieller Deutschpatch für **Mental Omega 3.3.6** mit **Command & Conquer Alarmstufe Rot 2 – Yuris Rache**. Ihr könnt deutsche Texte und Stimmen einzeln oder zusammen einschalten.
 
-Inoffizieller Deutschpatch für **Command & Conquer Alarmstufe Rot 2 – Yuris Rache** mit **Mental Omega 3.3.6**. Die erste öffentliche Fassung legt den Schwerpunkt auf die Sprachausgabe. Die Textübersetzung ist noch im Aufbau.
+## Installation
 
-1. [Mental Omega 3.3.6](https://mentalomega.com/) mit den **deutschen Spieldateien von Yuris Rache** einrichten. Spiel, Launcher und Karteneditor schließen.
-2. `Mental-Omega-Deutsch-0.9.0-Setup.exe` öffnen. Über **Spiel wählen** die `MentalOmegaClient.exe` im Mod-Ordner auswählen.
-3. **Deutsch installieren** anklicken und bestätigen. Danach Mental Omega wie gewohnt starten.
+1. Startet zur Probe eine Mission in [Mental Omega](https://mentalomega.com/) mit den deutschen Spieldateien von Yuris Rache. Bei Startproblemen mit Steam oder der EA App findet ihr den [Kompatibilitätsfix ohne Discord](ANLEITUNG.md#vor-dem-start).
+2. Schließt Spiel, Launcher und Karteneditor. Öffnet die **Setup-EXE** aus den [Veröffentlichungen](https://github.com/Saryx22/mental-omega-deutsch/releases).
+3. Klickt auf **Spiel wählen** und wählt die `MentalOmegaClient.exe` im Mod-Ordner. Falls nötig, könnt ihr den **Startfix für Steam und EA App** separat installieren. **Deutsch installieren** aktiviert Texte und Stimmen.
 
-### Was ist auf Deutsch?
+## Was ist auf Deutsch?
 
-**Stimmen** · 3.043 Einheiten- und Systemmeldungen, darunter die Ansagen von VOLKNET. Die neuen Stimmen sind KI-generiert. Sechs Aufnahmen rekonstruiert das Setup aus euren eigenen deutschen Spieldateien. Zwischensequenzen behalten ihre Tonspur.
+Die Texte umfassen die 97 Operationen mit Einsatzbefehlen und Missionsmeldungen, Einheiten, Hilfetexte und Bedienelemente. Auch die 708 Gefechtskarteneinträge und die [Kartenauswahl im Client](ANLEITUNG.md#karten-und-spielmenü) sind berücksichtigt.
 
-**Texte** · Alle 97 Operationstitel, neun Schaltflächen im Hauptmenü, Teile der weiteren Menüs, Einheitenbezeichnungen und Hilfetexte sowie die erste alliierte Mission. Viele spätere Missions- und Storytexte sind noch englisch.
+Das Stimmenpaket enthält 3.043 Funksprüche und Systemmeldungen. Die neuen Aufnahmen sind KI-generiert. Sechs Aufnahmen rekonstruiert das Setup aus euren eigenen Spieldateien. Yuris deutsche Originalstimme bleibt erhalten, ebenso Musik und Filmton.
 
 ### Lieber die Originalstimmen?
 
-Bei so vielen Stimmen ist es schwierig, für jeden den richtigen Ton zu treffen. Wenn euch die Originale besser gefallen, klickt im Setup einfach auf **Deutsche Stimmen ausschalten**. Die deutschen Texte bleiben an. ✌️
+Bei so vielen Stimmen ist es schwer, für alle den richtigen Ton zu treffen. Dafür gibt’s im Setup den Knopf **Deutsche Stimmen ausschalten**. Die deutschen Texte bleiben an. ✌️
 
-![Das Setup mit getrennten Schaltern für Stimmen und Texte](Medien/Setup.png)
+![Setup mit getrennten Schaltern für Stimmen und Texte](Medien/Setup.png)
 
 ### Funkprobe
 
-[Buratino · „Artillerie? Nehmt doch Raketen!“](https://github.com/Saryx22/mental-omega-deutsch/raw/main/Medien/Buratino.wav) · [Alize · „Bringen wir’s zu Ende!“](https://github.com/Saryx22/mental-omega-deutsch/raw/main/Medien/Alize.wav) · [VOLKNET · „Unsere Basis steht unter Beschuss!“](https://github.com/Saryx22/mental-omega-deutsch/raw/main/Medien/VOLKNET.wav)
+[Buratino · „Artillerie? Nehmt doch Raketen!“](Medien/Buratino.wav) · [Alize · „Bringen wir’s zu Ende!“](Medien/Alize.wav) · [VOLKNET · „Unsere Basis steht unter Beschuss!“](Medien/VOLKNET.wav)
 
-### Hinweise
+## Kompatibilität
 
-Getestet wurde der Dateiwechsel in einer separaten Testumgebung. Die vollständige Abnahme im laufenden Spiel und im Mehrspieler steht aus. Vor einem Mod-Update im Setup **Alles zurücksetzen**. Behaltet dafür die EXE und den Ordner `MO-Deutsch-Sicherung`.
+Getestet mit der deutschen EA-Fassung und dem DirectX-Client. Für Steam, XNA und Online-Partien steht der vollständige Praxistest noch aus. Wenn unter OpenGL die Menümusik fehlt, probiert DirectX. Texte in Videos und einzelne Systemmeldungen können auf Englisch bleiben.
 
-Windows x64, .NET Framework 4.8 und ein beschreibbarer Spielordner. Die EXE ist nicht digital signiert. [SHA-256 prüfen](https://github.com/Saryx22/mental-omega-deutsch/releases/download/v0.9.0/SHA256-Setup.txt)
+**Ältere Testfassung installiert?** Setzt sie mit dem dazugehörigen Setup zurück, bevor ihr diese Version installiert. Behaltet die Sicherung, bis die Wiederherstellung abgeschlossen ist.
+
+## Hinweise
+
+Ihr braucht Windows x64, .NET Framework 4.8 und Schreibzugriff auf den Spielordner. Die EXE ist nicht digital signiert. Behaltet das Setup und den Ordner `MO-Deutsch-Sicherung`. Vor einem Mod-Update im Setup auf **Alles zurücksetzen** klicken.
 
 [Anleitung](ANLEITUNG.md) · [Prüfbericht](PRUEFUNG.md) · [Änderungen](CHANGELOG.md) · [Quellcode](Setup) · [Quellen und Mitwirkende](QUELLEN.md)
 
-Eine Einheit hat den falschen Funkspruch erwischt? [Meldet Einheit, Befehl und den gehörten Satz](https://github.com/Saryx22/mental-omega-deutsch/issues/new/choose). Ein kurzer Ausschnitt hilft beim Zuordnen.
-
-*Unofficial German voice pack and partial German translation for Mental Omega 3.3.6. Requires your own German Yuri’s Revenge files.*
+Ein Funkspruch passt nicht zum Befehl? [Meldet uns die Einheit, den Befehl und den gehörten Satz](https://github.com/Saryx22/mental-omega-deutsch/issues/new/choose).
 
 ## ☕ Unzureichende Geldmittel
 
-Der Erzsammler ist unterwegs. Erfahrungsgemäß fährt er direkt in die feindliche Basis.
+Auch bei künftigen Updates von Mental Omega halte ich die Übersetzung auf dem neuesten Stand. Der Erzsammler ist für den Kaffeenachschub abkommandiert. Letzte gemeldete Position … mitten in der feindlichen Basis. ✌️
 
-[Bis dahin die Kaffeekasse verstärken](https://ko-fi.com/saryx22)
+[Freiwilliger Beitrag zur Feldküche](https://ko-fi.com/saryx22)

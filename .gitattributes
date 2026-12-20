@@ -3,3 +3,4 @@
 *.md text eol=lf
 *.png binary
 *.wav binary
+Lizenzen/Syringe/*.txt -text

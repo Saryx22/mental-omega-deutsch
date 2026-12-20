@@ -1,9 +1,10 @@
-# Änderungen
+# Änderungen in 0.9.0
 
-## 0.9.0 · Erste öffentliche Fassung
-
-- 2.939 Einheitenaufnahmen und 104 Systemmeldungen. Neue deutsche Stimmen und sechs lokal rekonstruierte Archivaufnahmen.
-- Deutsche Operationstitel, Teile der Menü- und Einheitentexte, neun neu gestaltete Schaltflächen und die erste alliierte Mission.
-- Separate Schalter für Stimmen und Texte sowie Wiederherstellung der Originaldateien.
-- Eingebaute Prüfung der Paket- und Zieldateien. Fremde Dateien werden beim Wechsel erkannt.
-- Ausführlicher [Prüfbericht](PRUEFUNG.md) mit Grenzen der bisherigen Tests.
+- Deutsche Missionsbeschreibungen, Einsatzbefehle, Ziele, Funktexte und Nachberichte für Mental Omega 3.3.6.
+- Deutsche Einheitenbezeichnungen, Werkzeugtipps, Hotkeys und Menüschaltflächen.
+- Deutsche Kartentitel, Kartensuche, Zufallsauswahl und Beschriftungen der Kartenvorschau.
+- Deutsche Spieleranzeige, Missionshinweise, Optionen, Tastaturbelegung, Statistiken und zusätzliche Mehrspielerdialoge.
+- 2.939 Einheitensamples und 104 Computeransagen.
+- Unabhängige Schalter für Texte und Stimmen. Wiederherstellung aus einer lokalen Sicherung.
+- Optionaler Startfix für Steam und EA App mit eigener Sicherung und Wiederherstellung.
+- Das Setup prüft die Ausgangsarchive vor dem Schreiben und stoppt bei abweichenden Zieldateien.
