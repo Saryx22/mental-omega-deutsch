@@ -40,6 +40,6 @@ Ein Funkspruch passt nicht zum Befehl? [Meldet uns die Einheit, den Befehl und d
 
 ## ☕ Unzureichende Geldmittel
 
-Auch bei künftigen Updates von Mental Omega halte ich die Übersetzung auf dem neuesten Stand. Der Erzsammler ist für den Kaffeenachschub abkommandiert. Letzte gemeldete Position … mitten in der feindlichen Basis. ✌️
+Auch bei künftigen Updates von Mental Omega halte ich die Übersetzung auf dem neuesten Stand. Der Erzsammler ist für den Kaffeenachschub abkommandiert. Letzte gemeldete Position … mitten in der feindlichen Basis. 😄
 
 [Freiwilliger Beitrag zur Feldküche](https://ko-fi.com/saryx22)
