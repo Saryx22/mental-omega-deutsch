@@ -22,7 +22,8 @@ Die Erkennung nutzt den Inhalt der Spieldateien. Sie benötigt keinen Zugriff au
 ### Installation vorbereiten
 
 - Sichert eigene Änderungen und eure Spielstände. Schließt Spiel, Launcher und Karteneditor.
-- Ladet die [Setup-EXE](https://github.com/Saryx22/mental-omega-deutsch/releases/download/v0.9.0/Mental-Omega-Deutsch-0.9.0-Setup.exe) herunter. Der automatische Quellcode-Download enthält nur den Installer-Quellcode, Dokumentation und Hörproben.
+- Bei einem Update zuerst mit dem zur installierten Version gehörenden Setup **Alles zurücksetzen**. Das [Setup für 0.9.0](https://github.com/Saryx22/mental-omega-deutsch/releases/tag/v0.9.0) bleibt verfügbar.
+- Ladet die [Setup-EXE](https://github.com/Saryx22/mental-omega-deutsch/releases/download/v0.9.1/Mental-Omega-Deutsch-0.9.1-Setup.exe) herunter. Der automatische Quellcode-Download enthält nur den Installer-Quellcode, Dokumentation und Hörproben.
 - Lasst im Spielordner mindestens 1 GB frei. Das Setup entpackt zunächst in einen temporären Unterordner. Es benötigt Schreibzugriff und führt die Installation offline aus.
 
 ## Die Schalter

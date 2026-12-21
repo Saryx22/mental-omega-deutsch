@@ -11,8 +11,8 @@ using System.Threading;
 
 namespace OmegaDeutsch {
  internal sealed class Patch {
-  internal const string Version="0.9.0";
-  const string Payload="3be6576e8e650b17eee04da9c32e9fa748f5f83715bc3cb338f55fc8419ffc66";
+  internal const string Version="0.9.1";
+  const string Payload="71adb108970bf19a9f1da88825c9056d9db2e8d1919ead93b06c6991f6ca736c";
   const string Missing="-";
   const string Original="ecadd925d0c9b65b0d748b12bc827046e30e27daa0a8ae230d61de5fea3ef5cc";
   const string Fixed="41eb84f5e5434216b47070a511dcdd2b49c5462adca1bd979e6b4047d1709c20";

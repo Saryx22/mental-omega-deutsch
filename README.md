@@ -4,6 +4,8 @@ Inoffizieller Deutschpatch für **Mental Omega 3.3.6** mit **Command & Conquer A
 
 ## Installation
 
+**Update von 0.9.0 auf 0.9.1** · Klickt zuerst im [bisherigen Setup](https://github.com/Saryx22/mental-omega-deutsch/releases/tag/v0.9.0) auf **Alles zurücksetzen**. Installiert danach die neue Version.
+
 1. Startet zur Probe eine Mission in [Mental Omega](https://mentalomega.com/) mit den deutschen Spieldateien von Yuris Rache. Bei Startproblemen mit Steam oder der EA App findet ihr den [Kompatibilitätsfix ohne Discord](ANLEITUNG.md#vor-dem-start).
 2. Schließt Spiel, Launcher und Karteneditor. Öffnet die **Setup-EXE** aus den [Veröffentlichungen](https://github.com/Saryx22/mental-omega-deutsch/releases).
 3. Klickt auf **Spiel wählen** und wählt die `MentalOmegaClient.exe` im Mod-Ordner. Falls nötig, könnt ihr den **Startfix für Steam und EA App** separat installieren. **Deutsch installieren** aktiviert Texte und Stimmen.
@@ -28,7 +30,7 @@ Bei so vielen Stimmen ist es schwer, für alle den richtigen Ton zu treffen. Daf
 
 Getestet mit der deutschen EA-Fassung und dem DirectX-Client. Für Steam, XNA und Online-Partien steht der vollständige Praxistest noch aus. Wenn unter OpenGL die Menümusik fehlt, probiert DirectX. Texte in Videos und einzelne Systemmeldungen können auf Englisch bleiben.
 
-**Ältere Testfassung installiert?** Setzt sie mit dem dazugehörigen Setup zurück, bevor ihr diese Version installiert. Behaltet die Sicherung, bis die Wiederherstellung abgeschlossen ist.
+**Andere Testfassung installiert?** Setzt sie mit dem dazugehörigen Setup zurück, bevor ihr diese Version installiert. Behaltet die Sicherung, bis die Wiederherstellung abgeschlossen ist.
 
 ## Hinweise
 
