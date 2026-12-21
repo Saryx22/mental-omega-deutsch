@@ -1,6 +1,6 @@
 # Yuri spricht Deutsch (YSD)
 
-Inoffizieller Deutschpatch für **Mental Omega 3.3.6** mit **Command & Conquer Alarmstufe Rot 2 – Yuris Rache**. Ihr könnt deutsche Texte und Stimmen einzeln oder zusammen einschalten.
+Inoffizieller Deutschpatch von **[Saryx22](https://github.com/Saryx22)** für **Mental Omega 3.3.6** mit **Command & Conquer Alarmstufe Rot 2 – Yuris Rache**. Ihr könnt deutsche Texte und Stimmen einzeln oder zusammen einschalten.
 
 ## Installation
 
@@ -39,6 +39,10 @@ Ihr braucht Windows x64, .NET Framework 4.8 und Schreibzugriff auf den Spielordn
 [Anleitung](ANLEITUNG.md) · [Prüfbericht](PRUEFUNG.md) · [Änderungen](CHANGELOG.md) · [Quellcode](Setup) · [Quellen und Mitwirkende](QUELLEN.md)
 
 Ein Funkspruch passt nicht zum Befehl? [Meldet uns die Einheit, den Befehl und den gehörten Satz](https://github.com/Saryx22/mental-omega-deutsch/issues/new/choose).
+
+## Weitere Projekte von Saryx22
+
+[Heroes III · Erathia spricht Deutsch](https://github.com/Saryx22/heroes3-hota-deutsch) · [Alle Projekte](https://github.com/Saryx22#readme)
 
 ## ☕ Unzureichende Geldmittel
 
